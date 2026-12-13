@@ -4,7 +4,7 @@ import os
 sys.path.append(os.path.abspath("."))
 
 from fastapi.testclient import TestClient
-from app.main import app
+from src.main import app
 
 client = TestClient(app)
 
