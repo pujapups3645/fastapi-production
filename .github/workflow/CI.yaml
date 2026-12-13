@@ -4,21 +4,17 @@ on:
   push:
     branches:
       - docex
-      - main
 
   pull_request:
     branches:
       - docex
-      - main
 
 jobs:
   test:
-
     runs-on: ubuntu-latest
 
     steps:
-
-      - name: Checkout Repository
+      - name: Checkout Code
         uses: actions/checkout@v4
 
       - name: Setup Python
@@ -36,14 +32,12 @@ jobs:
           pytest
 
   docker:
-
     needs: test
 
     runs-on: ubuntu-latest
 
     steps:
-
-      - name: Checkout Repository
+      - name: Checkout Code
         uses: actions/checkout@v4
 
       - name: Build Docker Image
