@@ -50,3 +50,16 @@ def generate_ai_response(request: QueryRequest):
         generated_text=simulated_ai_reply,
         tokens_used=simulated_tokens
     )
+
+@app.get("/")
+def root():
+    """
+    Root endpoint for basic service info.
+    """
+    return {
+        "message": "Welcome to the GenAI Text Processing Service!",
+        "endpoints": {
+            "health": "/health",
+            "generate": "/api/v1/generate"
+        }
+    }
